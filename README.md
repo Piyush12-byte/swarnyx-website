@@ -1,4 +1,4 @@
-# Swarnyx Logistics — Corporate Website
+# Swarnyx Technologies — Corporate Website
 
 React 18 · Vite 5 · Tailwind CSS 3 · React Router 6 · Lucide icons
 

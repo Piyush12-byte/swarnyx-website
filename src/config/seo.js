@@ -8,12 +8,12 @@ export const seo = {
   home: {
     path: '/',
     description:
-      'Swarnyx Logistics delivers dependable manpower supply, workforce outsourcing, payroll and logistics workforce support, helping businesses build efficient teams and maintain seamless operations.',
+      'Swarnyx Technologies delivers dependable manpower supply, workforce outsourcing, payroll and logistics workforce support, helping businesses build efficient teams and maintain seamless operations.',
   },
   about: {
     path: '/about',
     title: 'About Us',
-    description: 'Learn who Swarnyx Logistics is: a workforce solutions company providing manpower supply, outsourcing, payroll and compliance support to businesses across sectors.',
+    description: 'Learn who Swarnyx Technologies is: a workforce solutions company providing manpower supply, outsourcing, payroll and compliance support to businesses across sectors.',
   },
   services: {
     path: '/services',
@@ -28,7 +28,7 @@ export const seo = {
   whyChooseUs: {
     path: '/why-choose-us',
     title: 'Why Choose Us',
-    description: 'Why businesses choose Swarnyx Logistics: reliable manpower, flexible staffing, professional coordination, quality-focused operations and long-term partnerships.',
+    description: 'Why businesses choose Swarnyx Technologies: reliable manpower, flexible staffing, professional coordination, quality-focused operations and long-term partnerships.',
   },
   careers: {
     path: '/careers',
@@ -43,7 +43,7 @@ export const seo = {
   faq: {
     path: '/faq',
     title: 'Frequently Asked Questions',
-    description: 'Answers to common questions about manpower supply, recruitment, workforce outsourcing, payroll and compliance, logistics support and business enquiries with Swarnyx Logistics.',
+    description: 'Answers to common questions about manpower supply, recruitment, workforce outsourcing, payroll and compliance, logistics support and business enquiries with Swarnyx Technologies.',
   },
   notFound: { title: 'Page not found', description: 'The page you are looking for could not be found.' },
 }

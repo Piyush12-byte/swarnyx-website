@@ -29,7 +29,7 @@ export default function Home() {
             {L('Building Stronger Workforces. Powering Business Growth.', 'मज़बूत वर्कफ़ोर्स, बढ़ता बिज़नेस।')}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-            {L('Swarnyx Logistics delivers dependable manpower and workforce solutions, helping businesses build efficient teams and maintain seamless operations.', 'Swarnyx Logistics भरोसेमंद मैनपावर और वर्कफ़ोर्स सॉल्यूशंस देता है, ताकि बिज़नेस अच्छी टीम बना सकें और उनका काम बिना रुकावट चलता रहे।')}
+            {L('Swarnyx Technologies delivers dependable manpower and workforce solutions, helping businesses build efficient teams and maintain seamless operations.', 'Swarnyx Technologies भरोसेमंद मैनपावर और वर्कफ़ोर्स सॉल्यूशंस देता है, ताकि बिज़नेस अच्छी टीम बना सकें और उनका काम बिना रुकावट चलता रहे।')}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Button to="/services" arrow>{L('Explore Our Services', 'हमारी सर्विसेज़ देखें')}</Button>
@@ -61,7 +61,7 @@ export default function Home() {
             <SectionHeader label={L('About Swarnyx', 'Swarnyx के बारे में')} title={L('People who keep your operations moving', 'वो लोग जो आपका काम चलाते रहते हैं')} />
             <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-steel-600">
               <p>
-                {L('Swarnyx Logistics is a workforce solutions company serving businesses that depend on a steady, capable frontline. We supply, manage and pay the associates who power warehouses, distribution hubs, production floors and commercial sites.', 'Swarnyx Logistics एक वर्कफ़ोर्स सॉल्यूशंस कंपनी है, जो उन बिज़नेस के साथ काम करती है जिन्हें ग्राउंड पर भरोसेमंद और काबिल लोग चाहिए। वेयरहाउस, डिस्ट्रीब्यूशन हब, प्रोडक्शन फ़्लोर और कमर्शियल साइट्स पर काम करने वाले एसोसिएट्स को हम देते हैं, मैनेज करते हैं और उनका वेतन संभालते हैं।')}
+                {L('Swarnyx Technologies is a workforce solutions company serving businesses that depend on a steady, capable frontline. We supply, manage and pay the associates who power warehouses, distribution hubs, production floors and commercial sites.', 'Swarnyx Technologies एक वर्कफ़ोर्स सॉल्यूशंस कंपनी है, जो उन बिज़नेस के साथ काम करती है जिन्हें ग्राउंड पर भरोसेमंद और काबिल लोग चाहिए। वेयरहाउस, डिस्ट्रीब्यूशन हब, प्रोडक्शन फ़्लोर और कमर्शियल साइट्स पर काम करने वाले एसोसिएट्स को हम देते हैं, मैनेज करते हैं और उनका वेतन संभालते हैं।')}
               </p>
               <p>
                 {L('Our work covers the complete associate lifecycle, from sourcing and onboarding to attendance, payroll and statutory compliance, so our clients can concentrate on running their business with confidence in the people behind it.', 'भर्ती और ऑनबोर्डिंग से लेकर अटेंडेंस, पेरोल और कानूनी कंप्लायंस तक, एसोसिएट का पूरा सफ़र हम संभालते हैं, ताकि हमारे क्लाइंट बेफ़िक्र होकर अपने बिज़नेस पर ध्यान दे सकें।')}

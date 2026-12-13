@@ -6,11 +6,11 @@
  * ─────────────────────────────────────────────────────────────
  */
 export const site = {
-  brand: 'Swarnyx Logistics', // used inside paragraphs / descriptions
+  brand: 'Swarnyx Technologies', // used inside paragraphs / descriptions
   name: 'Swarnyx Technologies', // GST-registered name: used in the logo, big headings and page titles
   legalName: 'Swarnyx Technologies Private Limited',
   tagline: 'Manpower & Workforce Solutions',
-  domain: '', // e.g. 'https://www.swarnyxlogistics.com' — used for SEO tags
+  domain: '', // e.g. 'https://www.swarnyx.com' — used for SEO tags
 
   contact: {
     email: 'contactus@swarnyx.com',
@@ -18,7 +18,7 @@ export const site = {
     phone: '', // display format, e.g. '+91 98xxx xxxxx'
     phoneDial: '', // digits only for click-to-call, e.g. '+9198xxxxxxxx'
     whatsapp: '', // digits only with country code, no '+', e.g. '9198xxxxxxxx'
-    whatsappMessage: 'Hello Swarnyx Logistics, I would like to discuss our manpower requirements.',
+    whatsappMessage: 'Hello Swarnyx Technologies, I would like to discuss our manpower requirements.',
     address: {
       // Only the city is shown publicly. Fill line1/line2/pin to show a full address.
       line1: '',

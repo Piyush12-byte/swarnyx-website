@@ -70,9 +70,6 @@ export default function TrustedBy() {
             </ul>
           </div>
         </div>
-        <p className="mt-4 text-center text-[12.5px] text-steel-500">
-          {L('Logos are trademarks of their respective owners and indicate organisations where our associates have been deployed.', 'सभी लोगो उनकी अपनी कंपनियों के ट्रेडमार्क हैं और उन संस्थाओं को दिखाते हैं जहाँ हमारे एसोसिएट्स डिप्लॉय हुए हैं।')}
-        </p>
       </div>
     </section>
   )

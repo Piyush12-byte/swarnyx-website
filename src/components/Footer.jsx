@@ -91,7 +91,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-2 py-6 text-[13px] text-white/50 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {site.legalName}. {L('All rights reserved.', 'सर्वाधिकार सुरक्षित।')}</p>
-          <p>{L(`${site.brand} is a brand of ${site.legalName}.`, `${site.brand}, ${site.legalName} का एक ब्रांड है।`)}</p>
+          <p>{L('Managed by Swarnyx Technologies Pvt Ltd', 'Swarnyx Technologies Pvt Ltd द्वारा संचालित')}</p>
         </div>
       </div>
     </footer>

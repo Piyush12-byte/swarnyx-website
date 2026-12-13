@@ -30,7 +30,7 @@ export default function About() {
           </div>
           <div className="space-y-5 text-[17px] leading-relaxed text-steel-600 lg:col-span-7">
             <p>
-              {L(`${site.brand} is a manpower and workforce solutions company and a brand of ${site.legalName}. We work with logistics operators, warehouses, manufacturers and commercial establishments that need dependable people in operational roles.`, `${site.brand} एक मैनपावर और वर्कफ़ोर्स सॉल्यूशंस कंपनी है और ${site.legalName} का एक ब्रांड है। हम लॉजिस्टिक्स कंपनियों, वेयरहाउस, मैन्युफ़ैक्चरर्स और कमर्शियल संस्थानों के साथ काम करते हैं, जिन्हें ऑपरेशनल कामों के लिए भरोसेमंद लोग चाहिए।`)}
+              {L(`${site.legalName} is a manpower and workforce solutions company. We work with logistics operators, warehouses, manufacturers and commercial establishments that need dependable people in operational roles.`, `${site.legalName} एक मैनपावर और वर्कफ़ोर्स सॉल्यूशंस कंपनी है। हम लॉजिस्टिक्स कंपनियों, वेयरहाउस, मैन्युफ़ैक्चरर्स और कमर्शियल संस्थानों के साथ काम करते हैं, जिन्हें ऑपरेशनल कामों के लिए भरोसेमंद लोग चाहिए।`)}
             </p>
             <p>
               {L('Our team understands that a missed shift on a loading dock or a production line has a direct cost. We therefore treat staffing as an operational service, with planning, supervision and reporting, rather than a one-time placement.', 'हमारी टीम समझती है कि लोडिंग डॉक या प्रोडक्शन लाइन पर एक शिफ्ट छूटने का सीधा नुकसान होता है। इसलिए हम स्टाफिंग को एक बार की प्लेसमेंट नहीं, बल्कि प्लानिंग, सुपरविज़न और रिपोर्टिंग वाली लगातार चलने वाली सर्विस मानते हैं।')}
