@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import TransitionRouter from './lib/TransitionRouter'
+import { LangProvider } from './lib/i18n'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import About from './pages/About'
@@ -32,8 +33,10 @@ export function AppRoutes() {
 export default function App() {
   // The single-file preview build (npm run build:preview) keeps the address bar unchanged.
   return (
-    <TransitionRouter memory={import.meta.env.MODE === 'preview'}>
-      <AppRoutes />
-    </TransitionRouter>
+    <LangProvider>
+      <TransitionRouter memory={import.meta.env.MODE === 'preview'}>
+        <AppRoutes />
+      </TransitionRouter>
+    </LangProvider>
   )
 }

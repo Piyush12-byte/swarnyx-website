@@ -17,11 +17,11 @@ export function LogoMark({ className = 'h-11 w-11', tile = false }) {
 
 export default function Logo({ light = false }) {
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label={`${site.brand} home`}>
+    <Link to="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
       <LogoMark tile={light} className="h-12 w-12" />
       <span className="leading-none">
         <span className={`block font-['Montserrat',sans-serif] text-[20px] font-bold tracking-[0.1em] ${light ? 'text-white' : 'text-[#16233A]'}`}>SWARNYX</span>
-        <span className={`mt-1 block text-[10.5px] font-semibold tracking-[0.34em] ${light ? 'text-white/60' : 'text-steel-500'}`}>LOGISTICS</span>
+        <span className={`mt-1 block text-[10.5px] font-semibold tracking-[0.2em] ${light ? 'text-white/60' : 'text-steel-500'}`}>TECHNOLOGIES</span>
       </span>
     </Link>
   )

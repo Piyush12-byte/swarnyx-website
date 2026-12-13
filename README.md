@@ -51,7 +51,7 @@ Everything company-specific lives in **`src/config/site.js`**. Page titles and G
 |---|---|---|
 | Business phone (display + click-to-call) | `contact.phone`, `contact.phoneDial` | Hidden until added |
 | WhatsApp number | `contact.whatsapp` | Button hidden until added |
-| Office address, PIN | `contact.address` | Done (Molarband head office) |
+| Office address, PIN | `contact.address` | City only (New Delhi, India) |
 | Google Map on Contact page | `contact.mapQuery`, or `contact.mapEmbedUrl` | Done (head office address) |
 | Business hours | `contact.hours` | Hidden until added |
 | Contact form backend | `forms.contactEndpoint` | Done (FormSubmit → contactus@swarnyx.com); activate once, see below |

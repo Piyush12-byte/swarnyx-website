@@ -6,7 +6,8 @@
  * ─────────────────────────────────────────────────────────────
  */
 export const site = {
-  brand: 'Swarnyx Logistics',
+  brand: 'Swarnyx Logistics', // used inside paragraphs / descriptions
+  name: 'Swarnyx Technologies', // GST-registered name: used in the logo, big headings and page titles
   legalName: 'Swarnyx Technologies Private Limited',
   tagline: 'Manpower & Workforce Solutions',
   domain: '', // e.g. 'https://www.swarnyxlogistics.com' — used for SEO tags
@@ -19,11 +20,12 @@ export const site = {
     whatsapp: '', // digits only with country code, no '+', e.g. '9198xxxxxxxx'
     whatsappMessage: 'Hello Swarnyx Logistics, I would like to discuss our manpower requirements.',
     address: {
-      line1: '2557/A Ground Floor, Khasra No. 115',
-      line2: 'Molarband, South Delhi',
+      // Only the city is shown publicly. Fill line1/line2/pin to show a full address.
+      line1: '',
+      line2: '',
       city: 'New Delhi',
-      state: 'Delhi',
-      pin: '110044',
+      state: '',
+      pin: '',
       country: 'India',
     },
     /**
@@ -33,7 +35,8 @@ export const site = {
      * For a pin-perfect map, paste the src from Google Maps → Share → Embed a map
      * into mapEmbedUrl; it then takes priority over mapQuery.
      */
-    mapQuery: '2557/A, Khasra No. 115, Molarband, South Delhi, New Delhi, Delhi 110044',
+    mapQuery: 'New Delhi, India',
+    mapZoom: 11, // 11 = whole city; use 15–16 for an exact office pin
     mapEmbedUrl: '',
     mapLink: '', // optional: your Google Maps place link (maps.app.goo.gl/...)
     // Business hours. Rows without a time are hidden. Example:
@@ -99,15 +102,16 @@ export const whatsappHref = () =>
 export const mapEmbedSrc = () =>
   isSet(site.contact.mapEmbedUrl)
     ? site.contact.mapEmbedUrl
-    : `https://maps.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery || fullAddress())}&z=15&output=embed`
+    : `https://maps.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery || fullAddress())}&z=${site.contact.mapZoom || 15}&output=embed`
 
 export const mapDirectionsHref = () =>
   isSet(site.contact.mapLink)
     ? site.contact.mapLink
-    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.contact.mapQuery || fullAddress())}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.contact.mapQuery || fullAddress())}`
 
 /** Address split into display lines, e.g. for the Contact page. */
 export const addressLines = () => {
   const a = site.contact.address
+  if (!isSet(a.line1) && !isSet(a.line2)) return [fullAddress()]
   return [a.line1, a.line2, [a.city, [a.state, a.pin].filter(isSet).join(' ')].filter(isSet).join(', ')].filter(isSet)
 }

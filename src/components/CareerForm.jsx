@@ -3,13 +3,19 @@ import { Loader2, Upload, FileText, X } from 'lucide-react'
 import { Field, Input, Select, FormStatus } from './FormFields'
 import { Button } from './ui'
 import { jobRoleOptions, experienceOptions } from '../data/content'
+import { useContent, useL } from '../lib/i18n'
 import { site } from '../config/site'
-import { submitForm, validators as v, HONEYPOT } from '../lib/submitForm'
+import { submitForm, makeValidators, HONEYPOT } from '../lib/submitForm'
 
 const empty = { fullName: '', mobile: '', email: '', role: '', location: '', experience: '' }
 const ACCEPT = ['.pdf', '.doc', '.docx']
 
 export default function CareerForm() {
+  const L = useL()
+  const v = makeValidators(L)
+  const { jobRoleLabels = {}, experienceLabels = {} } = useContent()
+  const roleOpts = jobRoleOptions.map((o) => ({ value: o, label: jobRoleLabels[o] || o }))
+  const expOpts = experienceOptions.map((o) => ({ value: o, label: experienceLabels[o] || o }))
   const [values, setValues] = useState(empty)
   const [file, setFile] = useState(null)
   const [drag, setDrag] = useState(false)
@@ -29,10 +35,10 @@ export default function CareerForm() {
   }
   const check = (k, val) => rules[k]?.map((fn) => fn(val)).find(Boolean) || ''
   const checkFile = (f) => {
-    if (!f) return 'Please attach your resume.'
+    if (!f) return L('Please attach your resume.', 'कृपया अपना रिज़्यूमे लगाएँ।')
     const ext = '.' + f.name.split('.').pop().toLowerCase()
-    if (!ACCEPT.includes(ext)) return 'Please upload a PDF or Word document (.pdf, .doc, .docx).'
-    if (f.size > maxMB * 1024 * 1024) return `File is too large. Maximum size is ${maxMB} MB.`
+    if (!ACCEPT.includes(ext)) return L('Please upload a PDF or Word document (.pdf, .doc, .docx).', 'कृपया PDF या Word फ़ाइल अपलोड करें (.pdf, .doc, .docx)।')
+    if (f.size > maxMB * 1024 * 1024) return L(`File is too large. Maximum size is ${maxMB} MB.`, `फ़ाइल बहुत बड़ी है। ज़्यादा से ज़्यादा ${maxMB} MB की फ़ाइल लगाएँ।`)
     return ''
   }
 
@@ -80,9 +86,9 @@ export default function CareerForm() {
 
   if (state.status === 'success') {
     return (
-      <FormStatus kind="success" title="Application submitted successfully">
-        Thank you for applying to {site.brand}. Our recruitment team will contact you if your profile matches a current opening.{' '}
-        <button type="button" className="font-semibold underline" onClick={() => setState({ status: 'idle' })}>Submit another application</button>
+      <FormStatus kind="success" title={L('Application submitted successfully', 'आपका आवेदन भेज दिया गया है')}>
+        {L(`Thank you for applying to ${site.brand}. Our recruitment team will contact you if your profile matches a current opening.`, `${site.brand} में आवेदन करने के लिए धन्यवाद। अगर आपकी प्रोफ़ाइल किसी खाली पद से मेल खाती है, तो हमारी टीम आपसे संपर्क करेगी।`)}{' '}
+        <button type="button" className="font-semibold underline" onClick={() => setState({ status: 'idle' })}>{L('Submit another application', 'एक और आवेदन भेजें')}</button>
       </FormStatus>
     )
   }
@@ -91,27 +97,27 @@ export default function CareerForm() {
     <form noValidate onSubmit={onSubmit} className="space-y-5">
       <input type="text" name={HONEYPOT} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="fullName" label="Full name" required error={errors.fullName}>
+        <Field id="fullName" label={L('Full name', 'पूरा नाम')} required error={errors.fullName}>
           <Input id="fullName" autoComplete="name" value={values.fullName} onChange={onChange} onBlur={onBlur} error={errors.fullName} />
         </Field>
-        <Field id="mobile" label="Mobile number" required error={errors.mobile}>
-          <Input id="mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder="10-digit mobile number" value={values.mobile} onChange={onChange} onBlur={onBlur} error={errors.mobile} />
+        <Field id="mobile" label={L('Mobile number', 'मोबाइल नंबर')} required error={errors.mobile}>
+          <Input id="mobile" type="tel" inputMode="tel" autoComplete="tel" placeholder={L('10-digit mobile number', '10 अंकों का मोबाइल नंबर')} value={values.mobile} onChange={onChange} onBlur={onBlur} error={errors.mobile} />
         </Field>
-        <Field id="email" label="Email address" error={errors.email} hint="Optional">
+        <Field id="email" label={L('Email address', 'ईमेल पता')} error={errors.email} hint={L('Optional', 'ज़रूरी नहीं')}>
           <Input id="email" type="email" autoComplete="email" value={values.email} onChange={onChange} onBlur={onBlur} error={errors.email} hint="x" />
         </Field>
-        <Field id="role" label="Preferred job role" required error={errors.role}>
-          <Select id="role" options={jobRoleOptions} value={values.role} onChange={onChange} onBlur={onBlur} error={errors.role} />
+        <Field id="role" label={L('Preferred job role', 'पसंद का जॉब रोल')} required error={errors.role}>
+          <Select id="role" placeholder={L('Select an option', 'चुनें')} options={roleOpts} value={values.role} onChange={onChange} onBlur={onBlur} error={errors.role} />
         </Field>
-        <Field id="location" label="Current / preferred location" required error={errors.location}>
-          <Input id="location" autoComplete="address-level2" placeholder="City" value={values.location} onChange={onChange} onBlur={onBlur} error={errors.location} />
+        <Field id="location" label={L('Current / preferred location', 'अभी की / पसंद की लोकेशन')} required error={errors.location}>
+          <Input id="location" autoComplete="address-level2" placeholder={L('City', 'शहर')} value={values.location} onChange={onChange} onBlur={onBlur} error={errors.location} />
         </Field>
-        <Field id="experience" label="Experience" required error={errors.experience}>
-          <Select id="experience" options={experienceOptions} value={values.experience} onChange={onChange} onBlur={onBlur} error={errors.experience} />
+        <Field id="experience" label={L('Experience', 'अनुभव')} required error={errors.experience}>
+          <Select id="experience" placeholder={L('Select an option', 'चुनें')} options={expOpts} value={values.experience} onChange={onChange} onBlur={onBlur} error={errors.experience} />
         </Field>
       </div>
 
-      <Field id="resume" label="Resume" required error={errors.resume} hint={`PDF or Word, up to ${maxMB} MB`}>
+      <Field id="resume" label={L('Resume', 'रिज़्यूमे')} required error={errors.resume} hint={L(`PDF or Word, up to ${maxMB} MB`, `PDF या Word, ${maxMB} MB तक`)}>
         <div
           onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
           onDragLeave={() => setDrag(false)}
@@ -127,16 +133,16 @@ export default function CareerForm() {
                 <span className="truncate">{file.name}</span>
                 <span className="shrink-0 text-steel-500">({(file.size / 1024 / 1024).toFixed(2)} MB)</span>
               </span>
-              <button type="button" onClick={() => { pick(null); if (fileRef.current) fileRef.current.value = '' }} className="p-2 text-steel-500 hover:text-red-600" aria-label="Remove file">
+              <button type="button" onClick={() => { pick(null); if (fileRef.current) fileRef.current.value = '' }} className="p-2 text-steel-500 hover:text-red-600" aria-label={L('Remove file', 'फ़ाइल हटाएँ')}>
                 <X className="h-4 w-4" />
               </button>
             </div>
           ) : (
             <>
               <Upload className="h-6 w-6 text-steel-500" aria-hidden="true" />
-              <p className="flex-1 text-[15px] text-steel-600">Drag and drop your resume here, or</p>
+              <p className="flex-1 text-[15px] text-steel-600">{L('Drag and drop your resume here, or', 'अपना रिज़्यूमे यहाँ खींचकर छोड़ें, या')}</p>
               <label className="cursor-pointer border border-navy-900/20 bg-white px-4 py-2.5 text-[15px] font-semibold text-navy-900 hover:border-navy-900 focus-within:outline focus-within:outline-2 focus-within:outline-accent">
-                Choose file
+                {L('Choose file', 'फ़ाइल चुनें')}
                 <input
                   ref={fileRef}
                   id="resume"
@@ -155,24 +161,24 @@ export default function CareerForm() {
       </Field>
 
       {state.status === 'not-configured' && (
-        <FormStatus kind="not-configured" title="Online applications are not connected yet">
-          Your details are complete, but this form has not been linked to our recruitment inbox. Please{' '}
-          <a href={mailto} className="font-semibold underline">email your application</a> with your resume attached to {careersEmail}.
+        <FormStatus kind="not-configured" title={L('Online applications are not connected yet', 'ऑनलाइन आवेदन अभी जुड़ा नहीं है')}>
+          {L('Your details are complete, but this form has not been linked to our recruitment inbox. Please', 'आपकी जानकारी पूरी है, लेकिन ये फ़ॉर्म अभी हमारे ईमेल से नहीं जुड़ा है। कृपया')}{' '}
+          <a href={mailto} className="font-semibold underline">{L('email your application', 'अपना आवेदन ईमेल करें')}</a> {L('with your resume attached to', 'रिज़्यूमे के साथ, इस पते पर:')} {careersEmail}.
           <span className="mt-1 block text-[13px] opacity-80">Site owner: set <code>forms.careersEndpoint</code> in src/config/site.js.</span>
         </FormStatus>
       )}
       {state.status === 'error' && (
-        <FormStatus kind="error" title="We could not submit your application">
-          {state.message} You can also <a href={mailto} className="font-semibold underline">email your resume</a> to {careersEmail}.
+        <FormStatus kind="error" title={L('We could not submit your application', 'आपका आवेदन नहीं भेजा जा सका')}>
+          {L('We could not send your application right now.', 'अभी आपका आवेदन नहीं भेजा जा सका।')} {L('You can also', 'आप चाहें तो')} <a href={mailto} className="font-semibold underline">{L('email your resume', 'अपना रिज़्यूमे ईमेल करें')}</a> {L('to', '–')} {careersEmail}.
         </FormStatus>
       )}
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
         <Button type="submit" disabled={state.status === 'sending'}>
           {state.status === 'sending' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          {state.status === 'sending' ? 'Submitting…' : 'Submit Application'}
+          {state.status === 'sending' ? L('Submitting…', 'भेजा जा रहा है…') : L('Submit Application', 'आवेदन भेजें')}
         </Button>
-        <p className="text-[13px] text-steel-500">Fields marked <span className="text-red-600">*</span> are required.</p>
+        <p className="text-[13px] text-steel-500">{L('Fields marked', 'जिन पर')} <span className="text-red-600">*</span> {L('are required.', 'लगा है, वो भरना ज़रूरी है।')}</p>
       </div>
     </form>
   )

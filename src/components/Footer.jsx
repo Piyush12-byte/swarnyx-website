@@ -8,18 +8,21 @@ const Facebook = svg('M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46H16.
 const Instagram = svg('M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.75a3.05 3.05 0 1 1 0-6.1 3.05 3.05 0 0 1 0 6.1zM17 6a1.1 1.1 0 1 0 0 2.2A1.1 1.1 0 0 0 17 6zM21.94 8.1c-.05-1.07-.3-2.02-1.08-2.8-.78-.78-1.73-1.03-2.8-1.08C16.96 4.15 7.04 4.15 5.94 4.22c-1.07.05-2.02.3-2.8 1.08-.78.78-1.03 1.73-1.08 2.8-.07 1.1-.07 10.7 0 11.8.05 1.07.3 2.02 1.08 2.8.78.78 1.73 1.03 2.8 1.08 1.1.07 11.02.07 12.12 0 1.07-.05 2.02-.3 2.8-1.08.78-.78 1.03-1.73 1.08-2.8.07-1.1.07-10.7 0-11.8z')
 import Logo from './Logo'
 import { site, isSet, fullAddress } from '../config/site'
-import { services } from '../data/content'
+import { useContent, useL } from '../lib/i18n'
 
-const company = [
-  { to: '/about', label: 'About Us' },
-  { to: '/why-choose-us', label: 'Why Choose Us' },
-  { to: '/industries', label: 'Industries' },
-  { to: '/careers', label: 'Careers' },
-  { to: '/faq', label: 'FAQ' },
-  { to: '/contact', label: 'Contact Us' },
+const companyLinks = (L) => [
+  { to: '/about', label: L('About Us', 'हमारे बारे में') },
+  { to: '/why-choose-us', label: L('Why Choose Us', 'हमें क्यों चुनें') },
+  { to: '/industries', label: L('Industries', 'इंडस्ट्रीज़') },
+  { to: '/careers', label: L('Careers', 'करियर') },
+  { to: '/faq', label: L('FAQ', 'सवाल-जवाब') },
+  { to: '/contact', label: L('Contact Us', 'संपर्क करें') },
 ]
 
 export default function Footer() {
+  const L = useL()
+  const { services } = useContent()
+  const company = companyLinks(L)
   const c = site.contact
   const socials = [
     { href: site.social.linkedin, Icon: Linkedin, label: 'LinkedIn' },
@@ -33,7 +36,7 @@ export default function Footer() {
         <div className="lg:col-span-4">
           <Logo light />
           <p className="mt-6 max-w-sm text-[15px] leading-relaxed">
-            Manpower supply, workforce outsourcing and payroll solutions for businesses that depend on reliable people.
+            {L('Manpower supply, workforce outsourcing and payroll solutions for businesses that depend on reliable people.', 'उन बिज़नेस के लिए मैनपावर सप्लाई, वर्कफ़ोर्स आउटसोर्सिंग और पेरोल सॉल्यूशंस, जो भरोसेमंद लोगों पर चलते हैं।')}
           </p>
           {socials.length > 0 && (
             <div className="mt-6 flex gap-3">
@@ -48,7 +51,7 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h3 className="font-display text-[15px] font-semibold text-white">Services</h3>
+          <h3 className="font-display text-[15px] font-semibold text-white">{L('Services', 'सर्विसेज़')}</h3>
           <ul className="mt-5 space-y-3 text-[15px]">
             {services.filter((s) => s.enabled).map((s) => (
               <li key={s.id}><Link to={`/services#${s.id}`} className="hover:text-white">{s.title}</Link></li>
@@ -57,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-2">
-          <h3 className="font-display text-[15px] font-semibold text-white">Company</h3>
+          <h3 className="font-display text-[15px] font-semibold text-white">{L('Company', 'कंपनी')}</h3>
           <ul className="mt-5 space-y-3 text-[15px]">
             {company.map((l) => (
               <li key={l.to}><Link to={l.to} className="hover:text-white">{l.label}</Link></li>
@@ -66,7 +69,7 @@ export default function Footer() {
         </div>
 
         <div className="lg:col-span-3">
-          <h3 className="font-display text-[15px] font-semibold text-white">Get in touch</h3>
+          <h3 className="font-display text-[15px] font-semibold text-white">{L('Get in touch', 'संपर्क')}</h3>
           <ul className="mt-5 space-y-4 text-[15px]">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden="true" />
@@ -87,8 +90,8 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container flex flex-col gap-2 py-6 text-[13px] text-white/50 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved.</p>
-          <p>{site.brand} is a brand of {site.legalName}.</p>
+          <p>© {new Date().getFullYear()} {site.legalName}. {L('All rights reserved.', 'सर्वाधिकार सुरक्षित।')}</p>
+          <p>{L(`${site.brand} is a brand of ${site.legalName}.`, `${site.brand}, ${site.legalName} का एक ब्रांड है।`)}</p>
         </div>
       </div>
     </footer>

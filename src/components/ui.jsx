@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import SmartImage from './SmartImage'
+import { useL } from '../lib/i18n'
 
 const btnBase =
   'inline-flex items-center justify-center gap-2 px-5 h-12 text-[15px] font-semibold rounded transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-60 disabled:cursor-not-allowed'
@@ -31,7 +32,7 @@ export function Button({ to, href, variant = 'primary', arrow = false, className
 export function Eyebrow({ children, light = false, className = '' }) {
   return (
     <p
-      className={`inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-[15px] font-semibold md:text-base ${
+      className={`inline-flex w-fit max-w-full items-center gap-2.5 rounded-full px-4 py-1.5 text-[15px] font-semibold md:text-base ${
         light ? 'bg-white/10 text-sky-300 ring-1 ring-white/15' : 'bg-accent-light text-accent ring-1 ring-accent/15'
       } ${className}`}
     >
@@ -89,12 +90,11 @@ export function PageHero({ label, title, intro, image, children }) {
   )
 }
 
-export function CtaBand({
-  title = "Let's Build a Stronger Workforce Together.",
-  text = 'Tell us about your roles, locations and timelines. Our team will respond with a staffing plan suited to your operations.',
-  primary = { to: '/contact', label: 'Discuss Your Workforce Requirements' },
-  secondary,
-}) {
+export function CtaBand({ title, text, primary, secondary }) {
+  const L = useL()
+  title = title ?? L("Let's Build a Stronger Workforce Together.", 'आइए मिलकर एक मज़बूत वर्कफ़ोर्स बनाएँ।')
+  text = text ?? L('Tell us about your roles, locations and timelines. Our team will respond with a staffing plan suited to your operations.', 'हमें अपने रोल, लोकेशन और टाइमलाइन बताएँ। हमारी टीम आपके काम के हिसाब से स्टाफिंग प्लान के साथ जवाब देगी।')
+  primary = primary ?? { to: '/contact', label: L('Discuss Your Workforce Requirements', 'अपनी वर्कफ़ोर्स की ज़रूरत बताएँ') }
   return (
     <section className="bg-accent">
       <div className="container flex flex-col items-start justify-between gap-8 py-14 md:flex-row md:items-center">

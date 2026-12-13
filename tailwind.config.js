@@ -10,8 +10,8 @@ export default {
         accent: { DEFAULT: '#1F6FEB', dark: '#1557C0', light: '#E8F0FE' },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
-        display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Manrope', 'Noto Sans Devanagari', 'Inter', 'system-ui', 'sans-serif'],
       },
       borderRadius: { DEFAULT: '4px' },
       maxWidth: { prose: '68ch' },

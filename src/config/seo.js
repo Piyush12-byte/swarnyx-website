@@ -48,4 +48,4 @@ export const seo = {
   notFound: { title: 'Page not found', description: 'The page you are looking for could not be found.' },
 }
 
-export const pageTitle = (entry) => (entry.title ? `${entry.title} | ${site.brand}` : `${site.brand} | ${site.tagline}`)
+export const pageTitle = (entry) => (entry.title ? `${entry.title} | ${site.name}` : `${site.name} | ${site.tagline}`)

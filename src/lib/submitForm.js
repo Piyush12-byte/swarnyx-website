@@ -30,11 +30,14 @@ export async function submitForm(endpoint, formData) {
 /** Hidden spam trap: real visitors never see or fill it. */
 export const HONEYPOT = '_honey'
 
-export const validators = {
-  required: (v) => (v && String(v).trim() ? '' : 'This field is required.'),
-  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()) ? '' : 'Please enter a valid email address.'),
+/** Field checks with messages in the visitor's language. Pass L from useL(). */
+export const makeValidators = (L = (en) => en) => ({
+  required: (v) => (v && String(v).trim() ? '' : L('This field is required.', 'यह जानकारी ज़रूरी है।')),
+  email: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim()) ? '' : L('Please enter a valid email address.', 'कृपया सही ईमेल पता डालें।')),
   // Indian mobile: optional +91 / 0 prefix, then 10 digits starting 6-9
   mobile: (v) =>
-    /^(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}$/.test(String(v).trim()) ? '' : 'Please enter a valid 10-digit mobile number.',
-  phone: (v) => (/^[+\d][\d\s-]{7,15}$/.test(String(v).trim()) ? '' : 'Please enter a valid phone number.'),
-}
+    /^(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}$/.test(String(v).trim()) ? '' : L('Please enter a valid 10-digit mobile number.', 'कृपया सही 10 अंकों का मोबाइल नंबर डालें।'),
+  phone: (v) => (/^[+\d][\d\s-]{7,15}$/.test(String(v).trim()) ? '' : L('Please enter a valid phone number.', 'कृपया सही फ़ोन नंबर डालें।')),
+})
+
+export const validators = makeValidators()

@@ -31,7 +31,7 @@ export function Select({ id, error, hint, options, placeholder = 'Select an opti
   return (
     <select {...aria(id, error, hint)} className={`${control} h-12 appearance-none bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10 select-chevron ${error ? 'border-red-500' : 'border-steel-300'}`} {...p}>
       <option value="">{placeholder}</option>
-      {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      {options.map((o) => (typeof o === 'string' ? <option key={o} value={o}>{o}</option> : <option key={o.value} value={o.value}>{o.label}</option>))}
     </select>
   )
 }

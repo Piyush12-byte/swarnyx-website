@@ -251,6 +251,10 @@ export const jobRoleOptions = [
   'Delivery Associate / Driver',
   'Supervisor / Team Leader',
   'Data Entry / Office Support',
+  'Warehouse Manager',
+  'Operations Manager',
+  'Recruiter',
+  'Human Resources (HR)',
   'Other',
 ]
 
@@ -299,13 +303,27 @@ export const faqs = [
 ]
 
 /**
- * CLIENTS — shown in the "Trusted by" strip on the homepage.
- * Logo files live in /public/clients (transparent PNG or WebP, about 1000px wide).
- * Add a client only with their permission. `h` sets the logo height so marks look balanced.
+ * BRANDS — logos in the scrolling strip on the homepage: organisations where
+ * Swarnyx has deployed or supported manpower, directly or through partners.
+ * Logo files live in /public/clients (transparent WebP/PNG). `w` and `h` are the
+ * display size in pixels, balanced so every logo looks equally large.
+ * Set enabled: false to hide one. Show only brands you have worked with.
  */
 export const clients = [
-  { name: 'Shree Vasu Logistics Limited', sector: 'Third-party logistics & warehousing', logo: 'shree-vasu-logistics.webp', width: 1200, height: 154, h: 'h-10 md:h-12', enabled: true },
-  { name: 'ElasticRun', sector: 'Retail distribution & supply chain', logo: 'elasticrun.webp', width: 1000, height: 215, h: 'h-12 md:h-14', enabled: true },
+  { name: 'Amazon', logo: 'amazon.webp', w: 72, h: 60, enabled: true },
+  { name: 'Flipkart', logo: 'flipkart.webp', w: 62, h: 62, enabled: true },
+  { name: 'ElasticRun', logo: 'elasticrun.webp', w: 141, h: 30, enabled: true },
+  { name: 'Myntra', logo: 'myntra.webp', w: 60, h: 62, enabled: true },
+  { name: 'Mahindra', logo: 'mahindra.webp', w: 93, h: 46, enabled: true },
+  { name: 'Shree Vasu Logistics Limited', logo: 'shree-vasu-logistics.webp', w: 186, h: 24, enabled: true },
+  { name: 'Meesho', logo: 'meesho.webp', w: 62, h: 62, enabled: true },
+  { name: 'Adidas', logo: 'adidas.webp', w: 80, h: 54, enabled: true },
+  { name: 'bigbasket', logo: 'bigbasket.webp', w: 48, h: 62, enabled: true },
+  { name: 'Justdial', logo: 'justdial.webp', w: 132, h: 33, enabled: true },
+  { name: 'Ninjacart', logo: 'ninjacart.webp', w: 80, h: 54, enabled: true },
+  { name: 'DLF Mall of India', logo: 'dlf.webp', w: 77, h: 56, enabled: true },
+  { name: 'Campus', logo: 'campus.webp', w: 159, h: 27, enabled: true },
+  { name: 'PW (Physics Wallah)', logo: 'pw.webp', w: 62, h: 62, enabled: true },
 ]
 
 /** Short trust points shown under the client logos on the homepage. */
