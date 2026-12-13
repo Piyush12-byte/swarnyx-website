@@ -1,0 +1,113 @@
+/**
+ * ─────────────────────────────────────────────────────────────
+ *  SITE CONFIGURATION — edit this file to update company details.
+ *  Any value left as an empty string ('') is shown on the website
+ *  as a clearly marked "to be added" placeholder, never invented.
+ * ─────────────────────────────────────────────────────────────
+ */
+export const site = {
+  brand: 'Swarnyx Logistics',
+  legalName: 'Swarnyx Technologies Private Limited',
+  tagline: 'Manpower & Workforce Solutions',
+  domain: '', // e.g. 'https://www.swarnyxlogistics.com' — used for SEO tags
+
+  contact: {
+    email: 'contactus@swarnyx.com',
+    careersEmail: '', // falls back to `email` when empty
+    phone: '', // display format, e.g. '+91 98xxx xxxxx'
+    phoneDial: '', // digits only for click-to-call, e.g. '+9198xxxxxxxx'
+    whatsapp: '', // digits only with country code, no '+', e.g. '9198xxxxxxxx'
+    whatsappMessage: 'Hello Swarnyx Logistics, I would like to discuss our manpower requirements.',
+    address: {
+      line1: '2557/A Ground Floor, Khasra No. 115',
+      line2: 'Molarband, South Delhi',
+      city: 'New Delhi',
+      state: 'Delhi',
+      pin: '110044',
+      country: 'India',
+    },
+    /**
+     * GOOGLE MAP on the Contact page.
+     * Easiest: set mapQuery to your exact office address (or business name as it
+     * appears on Google Maps) and the map + "Get directions" button follow it.
+     * For a pin-perfect map, paste the src from Google Maps → Share → Embed a map
+     * into mapEmbedUrl; it then takes priority over mapQuery.
+     */
+    mapQuery: '2557/A, Khasra No. 115, Molarband, South Delhi, New Delhi, Delhi 110044',
+    mapEmbedUrl: '',
+    mapLink: '', // optional: your Google Maps place link (maps.app.goo.gl/...)
+    // Business hours. Rows without a time are hidden. Example:
+    // { days: 'Monday – Saturday', time: '9:30 AM – 6:30 PM' }, { days: 'Sunday', time: 'Closed' }
+    hours: [],
+  },
+
+  social: {
+    linkedin: '',
+    facebook: '',
+    instagram: '',
+  },
+
+  /**
+   * FORMS — where submissions are sent.
+   * Uses FormSubmit (formsubmit.co): free, no account. Every enquiry and job
+   * application (with the resume attached) arrives as an email at the address below.
+   * ONE-TIME STEP: after the very first submission, FormSubmit sends an
+   * "Activate Form" email to this inbox. Click Activate once; after that every
+   * submission is delivered. Until then visitors see an error with an email fallback.
+   * To use another service (Formspree, Web3Forms, your own API), put its URL here.
+   */
+  forms: {
+    contactEndpoint: 'https://formsubmit.co/ajax/contactus@swarnyx.com',
+    careersEndpoint: 'https://formsubmit.co/ajax/contactus@swarnyx.com',
+    maxResumeMB: 5,
+  },
+
+  /**
+   * COMPANY VIDEO — leave src empty to show the designed placeholder.
+   * type: 'file'    → src: '/video/company-intro.mp4' (file in /public/video)
+   * type: 'youtube' → src: the YouTube video ID, e.g. 'dQw4w9WgXcQ'
+   */
+  video: {
+    type: 'file',
+    src: '/video/company-intro.mp4',
+    poster: '/images/video-poster.jpg', // cover image shown before play
+    duration: '0:30', // optional label
+  },
+
+  /**
+   * KEY FACTS — optional strip on the homepage. Only switch on with
+   * verified figures. Example: { value: '1,000+', label: 'Associates deployed' }
+   */
+  facts: {
+    show: false,
+    items: [],
+  },
+}
+
+export const isSet = (v) => typeof v === 'string' && v.trim().length > 0
+
+export const fullAddress = () => {
+  const a = site.contact.address
+  return [a.line1, a.line2, [a.city, [a.state, a.pin].filter(isSet).join(' ')].filter(isSet).join(', '), a.country].filter(isSet).join(', ')
+}
+
+export const whatsappHref = () =>
+  isSet(site.contact.whatsapp)
+    ? `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`
+    : null
+
+export const mapEmbedSrc = () =>
+  isSet(site.contact.mapEmbedUrl)
+    ? site.contact.mapEmbedUrl
+    : `https://maps.google.com/maps?q=${encodeURIComponent(site.contact.mapQuery || fullAddress())}&z=15&output=embed`
+
+export const mapDirectionsHref = () =>
+  isSet(site.contact.mapLink)
+    ? site.contact.mapLink
+    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.contact.mapQuery || fullAddress())}`
+
+/** Address split into display lines, e.g. for the Contact page. */
+export const addressLines = () => {
+  const a = site.contact.address
+  return [a.line1, a.line2, [a.city, [a.state, a.pin].filter(isSet).join(' ')].filter(isSet).join(', ')].filter(isSet)
+}
